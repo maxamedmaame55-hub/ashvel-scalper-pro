@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0b">
+<title>ASHVEL SCALPER PRO — Simulator</title>
+<style>
+:root{--bg:#080d0b;--panel:#101915;--panel2:#14211a;--line:#26372d;--green:#39e58c;--muted:#8ca397;--white:#edf7f0;--red:#ff6b78;--gold:#e6c46a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#173b28 0,#080d0b 50%);color:var(--white);font:14px/1.45 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #2f8e5c;border-radius:12px;display:grid;place-items:center;color:var(--green);font-weight:900;font-size:19px;box-shadow:0 0 24px #39e58c22}.brand h1{font-size:18px;letter-spacing:1.8px;margin:0}.brand small{color:var(--muted);letter-spacing:2px;font-size:9px}.pill{border:1px solid #276c49;background:#10281b;color:var(--green);padding:7px 11px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.5px}
+.notice{padding:10px 13px;border:1px solid #66572a;background:#241f10;color:#e9d99c;border-radius:10px;font-size:12px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.panel,.stat{background:linear-gradient(145deg,#132019,#0d1511);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;font-size:23px;margin-top:7px;letter-spacing:.2px}.green{color:var(--green)}.red{color:var(--red)}
+.main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,1fr);gap:12px;margin-top:12px}.panel h2{font-size:13px;letter-spacing:1px;margin:0 0 13px;color:#cfe4d5}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.select,button{background:#17251d;border:1px solid #31513c;color:var(--white);padding:9px 12px;border-radius:9px;font:inherit}button{cursor:pointer;font-weight:700}button.primary{background:#147743;border-color:#29c875;color:#fff}button.sell{background:#54212a;border-color:#a34350}button:disabled{opacity:.5;cursor:not-allowed}.price{font-size:27px;font-weight:800;margin:14px 0 2px}.sub{font-size:11px;color:var(--muted)}canvas{width:100%;height:220px;display:block;margin-top:12px;background:#0b130e;border-radius:10px;border:1px solid #1c2b21}.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metric{background:#0c1510;border:1px solid #1d3024;border-radius:9px;padding:9px}.metric span{display:block;color:var(--muted);font-size:10px}.metric b{display:block;margin-top:3px}.tradebox{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tradebox button{padding:13px}.section{margin-top:12px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:460px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #213027;font-size:11px}th{color:var(--muted);font-weight:600}.empty{text-align:center;color:var(--muted);padding:20px}.foot{text-align:center;color:#65796c;font-size:10px;padding:20px 0 8px}
+@media(max-width:760px){.wrap{padding:13px}.grid{grid-template-columns:repeat(2,1fr)}.main{grid-template-columns:1fr}.stat strong{font-size:20px}.brand h1{font-size:15px}.pill{font-size:9px}.panel{padding:13px}canvas{height:190px}}
+@media(max-width:380px){.grid{gap:8px}.stat{padding:11px}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">A</div><div><h1>ASHVEL SCALPER PRO</h1><small>VIRTUAL TRADING LAB</small></div></div>
+ <div class="pill" id="runPill">● SIMULATION RUNNING</div>
+</header>
+<div class="notice">SIMULATED DATA ONLY — prices and trades are generated for practice. This app is not connected to a live market, broker, or real-money account.</div>
+<section class="grid">
+ <div class="stat"><span>VIRTUAL BALANCE</span><strong id="balance">$10,000.00</strong></div>
+ <div class="stat"><span>VIRTUAL EQUITY</span><strong id="equity">$10,000.00</strong></div>
+ <div class="stat"><span>VIRTUAL P/L</span><strong id="pnl" class="green">$0.00</strong></div>
+ <div class="stat"><span>WIN RATE</span><strong id="winrate">—</strong></div>
+</section>
+<div class="main">
+ <section class="panel">
+  <div class="toolbar"><h2>MARKET SIMULATOR</h2><select class="select" id="symbol"><option>GOLD</option><option>EURUSD</option><option>GBPUSD</option><option>BTCUSD</option></select></div>
+  <div class="price" id="price">$2,350.00</div><div class="sub">Illustrative synthetic price · updates every second</div>
+  <canvas id="chart" width="900" height="260"></canvas>
+  <div class="metrics">
+   <div class="metric"><span>EMA 20 (demo)</span><b id="ema20">—</b></div>
+   <div class="metric"><span>EMA 50 (demo)</span><b id="ema50">—</b></div>
+   <div class="metric"><span>RSI 14 (demo)</span><b id="rsi">—</b></div>
+  </div>
+  <div class="controls"><button class="primary" id="toggle">Pause Simulation</button><button id="reset">Reset Demo</button></div>
+ </section>
+ <section class="panel">
+  <h2>VIRTUAL ORDER PANEL</h2>
+  <div class="sub">Practice only · fixed virtual position size</div>
+  <div class="price" id="orderPrice">$2,350.00</div>
+  <div class="tradebox"><button class="primary" id="buy">VIRTUAL BUY</button><button class="sell" id="sell">VIRTUAL SELL</button></div>
+  <div class="controls"><button id="close" style="width:100%">Close Virtual Position</button></div>
+  <div class="section metrics">
+   <div class="metric"><span>OPEN POSITION</span><b id="position">None</b></div>
+   <div class="metric"><span>ENTRY PRICE</span><b id="entry">—</b></div>
+   <div class="metric"><span>UNREALIZED P/L</span><b id="unrealized">$0.00</b></div>
+  </div>
+  <div class="section"><h2>SIMULATED INDICATORS</h2><div class="sub" id="signal">Waiting for demo price movement…</div></div>
+ </section>
+</div>
+<section class="panel section">
+ <div class="toolbar"><h2>TRADE HISTORY</h2><span class="sub" id="closedCount">0 closed trades</span></div>
+ <div class="tablewrap"><table><thead><tr><th>TIME</th><th>SYMBOL</th><th>TYPE</th><th>ENTRY</th><th>EXIT</th><th>VIRTUAL P/L</th></tr></thead><tbody id="history"><tr><td colspan="6" class="empty">No simulated trades yet. Try a virtual BUY or SELL.</td></tr></tbody></table></div>
+</section>
+<div class="foot">ASHVEL SCALPER PRO · Educational simulator · No live trading or broker connection</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const bases={GOLD:2350,EURUSD:1.085,GBPUSD:1.271,BTCUSD:67500};
+let symbol='GOLD',price=bases.GOLD,prices=[],balance=10000,position=null,history=[],running=true,tick=0;
+function fmt(n){return symbol==='EURUSD'||symbol==='GBPUSD'?n.toFixed(5):'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function money(n){return (n<0?'-$':'$')+Math.abs(n).toFixed(2)}
+function avg(a,n){let x=a.slice(-n);return x.reduce((s,v)=>s+v,0)/(x.length||1)}
+function rsi(){let a=prices.slice(-15);if(a.length<3)return 50;let up=0,down=0;for(let i=1;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)up+=d;else down-=d}return down===0?100:100-100/(1+up/down)}
+function unreal(){return position?(price-position.entry)*(position.type==='BUY'?1:-1)*position.units:0}
+function render(){
+ $('price').textContent=fmt(price);$('orderPrice').textContent=fmt(price);
+ $('balance').textContent=money(balance);$('equity').textContent=money(balance+unreal());
+ let total=history.reduce((s,t)=>s+t.pnl,0)+unreal();$('pnl').textContent=money(total);$('pnl').className=total>=0?'green':'red';
+ $('position').textContent=position?position.type+' '+symbol:'None';$('entry').textContent=position?fmt(position.entry):'—';$('unrealized').textContent=money(unreal());
+ let wins=history.filter(t=>t.pnl>0).length;$('winrate').textContent=history.length?(wins/history.length*100).toFixed(1)+'%':'—';
+ $('closedCount').textContent=history.length+' closed trades';$('ema20').textContent=fmt(avg(prices,20));$('ema50').textContent=fmt(avg(prices,50));$('rsi').textContent=rsi().toFixed(1);
+ $('runPill').textContent=running?'● SIMULATION RUNNING':'Ⅱ SIMULATION PAUSED';
+ $('toggle').textContent=running?'Pause Simulation':'Resume Simulation';
+ $('signal').textContent=prices.length>50?(avg(prices,20)>avg(prices,50)?'Demo trend: short average above long average.':'Demo trend: short average below long average.'):'Collecting simulated candles…';
+ $('history').innerHTML=history.length?history.slice().reverse().map(t=>`<tr><td>${t.time}</td><td>${t.symbol}</td><td>${t.type}</td><td>${t.entry}</td><td>${t.exit}</td><td class="${t.pnl>=0?'green':'red'}">${money(t.pnl)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No simulated trades yet.</td></tr>';
+ draw();
+}
+function draw(){let c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#1b2b21';ctx.lineWidth=1;for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*i/5);ctx.lineTo(w,h*i/5);ctx.stroke()}if(prices.length<2)return;let lo=Math.min(...prices),hi=Math.max(...prices),range=hi-lo||1;ctx.beginPath();prices.forEach((v,i)=>{let x=i/(prices.length-1)*w,y=h-12-(v-lo)/range*(h-24);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle='#39e58c';ctx.lineWidth=3;ctx.stroke();ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle='rgba(57,229,140,.08)';ctx.fill()}
+function step(){if(!running)return;tick++;let scale=symbol==='BTCUSD'?35:symbol==='GOLD'?1.2:symbol==='EURUSD'||symbol==='GBPUSD'?.00045:1;price+=((Math.random()-.49)*scale);prices.push(price);if(prices.length>90)prices.shift();render()}
+function open(type){if(position)return;position={type,entry:price,units:symbol==='BTCUSD'?.01:symbol==='GOLD'?1:1000};render()}
+function close(){if(!position)return;let p=unreal();balance+=p;history.push({time:new Date().toLocaleTimeString(),symbol,type:position.type,entry:fmt(position.entry),exit:fmt(price),pnl:p});position=null;render()}
+$('symbol').addEventListener('change',e=>{symbol=e.target.value;price=bases[symbol];prices=[];for(let i=0;i<60;i++){price+=(Math.random()-.5)*(symbol==='BTCUSD'?30:symbol==='GOLD'?1:.0003);prices.push(price)}render()});
+$('toggle').onclick=()=>{running=!running;render()};$('reset').onclick=()=>{balance=10000;position=null;history=[];prices=[];price=bases[symbol];for(let i=0;i<60;i++){price+=(Math.random()-.5)*(symbol==='BTCUSD'?30:symbol==='GOLD'?1:.0003);prices.push(price)}running=true;render()};
+$('buy').onclick=()=>open('BUY');$('sell').onclick=()=>open('SELL');$('close').onclick=close;
+for(let i=0;i<60;i++){price+=(Math.random()-.5)*(symbol==='BTCUSD'?30:symbol==='GOLD'?1:.0003);prices.push(price)}render();setInterval(step,1000);
+</script>
+</body></html>
